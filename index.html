@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dove of Unity – Journey of the UAE Flag</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #00111a, #000);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+
+  .overlay-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 40%;
+    font-size: 2.5em;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.8);
+    animation: fadeIn 3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .flag {
+    position: absolute;
+    width: 120px;
+    height: 80px;
+    background: linear-gradient(to bottom, #00732f 33%, #fff 33%, #fff 66%, #000 66%);
+    border-left: 20px solid #ff0000;
+    border-radius: 4px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: wave 2s infinite ease-in-out;
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: translate(-50%, -50%) rotate(2deg); }
+    50% { transform: translate(-50%, -50%) rotate(-2deg); }
+  }
+
+  .dove {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/3/3a/White_dove_flying.png') no-repeat center/contain;
+    top: 60%;
+    left: -200px;
+    animation: flyAcross 25s linear infinite;
+  }
+
+  @keyframes flyAcross {
+    0% { left: -200px; top: 60%; transform: scale(1); }
+    50% { left: 50%; top: 40%; transform: scale(1.1); }
+    100% { left: 120%; top: 30%; transform: scale(1); }
+  }
+
+  .scene {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: sceneFade 10s ease-in-out forwards;
+  }
+
+  @keyframes sceneFade {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay-text" id="sceneText">Sky over Abu Dhabi at sunrise</div>
+<div class="flag"></div>
+<div class="dove"></div>
+
+<!-- Scene backgrounds -->
+<div class="scene" id="scene1" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/3/3e/Sheikh_Zayed_Mosque_Abu_Dhabi.jpg'); animation-delay: 0s;"></div>
+<div class="scene" id="scene2" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/9/97/Rio_de_Janeiro_Cristo_Redentor.jpg'); animation-delay: 10s;"></div>
+<div class="scene" id="scene3" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/9/9e/Petra_Jordan_BW_21.JPG'); animation-delay: 20s;"></div>
+<div class="scene" id="scene4" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/3/3d/Venice_Canal_Grande.jpg'); animation-delay: 30s;"></div>
+<div class="scene" id="scene5" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg'); animation-delay: 40s;"></div>
+<div class="scene" id="scene6" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/3/3b/Mexico_City_Angel_of_Independence.jpg'); animation-delay: 50s;"></div>
+<div class="scene" id="scene7" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/e/e3/Great_Sphinx_of_Giza_-_20080716a.jpg'); animation-delay: 60s;"></div>
+<div class="scene" id="scene8" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/2/2a/Sidi_Bou_Said_Tunisia.jpg'); animation-delay: 70s;"></div>
+<div class="scene" id="scene9" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/d/d6/Statue_of_Liberty_7.jpg'); animation-delay: 80s;"></div>
+<div class="scene" id="scene10" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/d/da/Taj_Mahal_in_March_2004.jpg'); animation-delay: 90s;"></div>
+<div class="scene" id="scene11" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/9/9c/Mecca_Masjid_al-Haram.jpg'); animation-delay: 100s;"></div>
+<div class="scene" id="scene12" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/8/8a/Muttrah_Corniche_Muscat.jpg'); animation-delay: 110s;"></div>
+<div class="scene" id="scene13" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/5/5b/Gyeongbokgung_Palace_Seoul.jpg'); animation-delay: 120s;"></div>
+<div class="scene" id="scene14" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/9/97/Earth_from_Space.jpg'); animation-delay: 130s;"></div>
+
+<script>
+  const scenes = [
+    "Sky over Abu Dhabi at sunrise",
+    "Rio de Janeiro skyline",
+    "Petra’s rose-red city",
+    "Venice canals",
+    "Eiffel Tower at dusk",
+    "Mexico City skyline",
+    "Pyramids of Giza",
+    "Sidi Bou Said, Tunisia",
+    "New York skyline at night",
+    "Taj Mahal, India",
+    "Mecca’s Grand Mosque",
+    "Muscat, Oman",
+    "Seoul skyline with cherry blossoms",
+    "Earth from space – Unity in Diversity"
+  ];
+
+  let index = 0;
+  const textElement = document.getElementById('sceneText');
+
+  function changeScene() {
+    textElement.textContent = scenes[index];
+    index = (index + 1) % scenes.length;
+  }
+
+  setInterval(changeScene, 10000);
+</script>
+
+</body>
+</html>
